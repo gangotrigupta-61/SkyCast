@@ -1,17 +1,12 @@
 
-
+import WeatherApp from './WeatherApp'
 import './App.css'
-import SearchBox from './SearchBox'
-import InfoBox from './InfoBox'
+
 function App() {
-
-  return (
+   return (
     <>
-       <SearchBox/>
-       <InfoBox/>
-      
-
-    </>
+      <WeatherApp/>
+   </>
   )
 }
 
