@@ -10,7 +10,7 @@ export default function SearchBox({updateInfo}){
   const API_KEY= import.meta.env.VITE_API_KEY;
 
   let getWeatherInfo=async()=>{
-    try{
+
    let response=await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
     let jsonResponse=await response.json();
     console.log(jsonResponse);
@@ -26,13 +26,12 @@ export default function SearchBox({updateInfo}){
     }
     console.log(result);
     return result;
-  }catch(error){
-   throw error;
-  }
+ 
  };
    
  let handleChange=(evt)=>{
     SetCity(evt.target.value);
+     if (error) SetError(false);
   };
 
   let handleSubmit= async (evt)=>{
@@ -43,6 +42,7 @@ export default function SearchBox({updateInfo}){
    let newinfo= await getWeatherInfo();
    updateInfo(newinfo);
     } catch(error){
+      console.error(error);
        SetError(true);
     }
   };
